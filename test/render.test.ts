@@ -35,6 +35,13 @@ test("Russian labels draw real glyphs in regular and semibold text, not missing-
   assert.deepEqual([...(png as Uint8Array).subarray(1, 4)], [0x50, 0x4e, 0x47]); // "PNG"
 });
 
+test("the browser build renders Russian labels like Node (needs npm run build)", async () => {
+  const browserBuild = "../dist/browser/index.js";
+  const browser: typeof import("../src/index.js") = await import(browserBuild);
+  const text = 'board "Демо"\n  screen phone "Вход"\n    text "Привет, мир!"\n    button "Войти" primary\n';
+  assert.equal(await browser.renderWireframe(text), await renderWireframe(text));
+});
+
 test("invalid text throws with line-numbered problems", async () => {
   await assert.rejects(renderWireframe("board\n  screen phone\n    buton"), /line 3: unknown component "buton"/);
 });
