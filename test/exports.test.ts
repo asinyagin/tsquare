@@ -53,6 +53,8 @@ test("the browser build (the \"browser\" condition) imports nothing from Node an
     const text = read(file);
     assert.equal(await browser.renderWireframe(text), await tsquare.renderWireframe(text), file);
   }
+  const russian = 'board "Демо"\n  screen phone "Вход"\n    text "Привет, мир!"\n    button "Войти" primary\n';
+  assert.equal(await browser.renderWireframe(russian), await tsquare.renderWireframe(russian), "Russian labels");
   assert.throws(() => browser.encodeWireframe("board"), /need Node/);
   await assert.rejects(browser.renderWireframe("board\n  screen phone", { format: "png" }), /PNG rendering needs Node/);
 });

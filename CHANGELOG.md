@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Russian and other Cyrillic labels render in Inter.** Only Inter's Latin subset was loaded, so Cyrillic characters (screen names, text, buttons, fields, notes, flow labels) drew as empty `.notdef` boxes in SVG and PNG, in both Node and the browser build. Inter's Cyrillic and Cyrillic Extended subsets (regular 400 and semibold 600) now load alongside Latin and fill in per glyph.
 - **An element indented under one that can't hold others is a problem now, not a silent drop.** Only board, screen, stack, grid, card, accordion, list, modal and drawer draw their children. A `note` or `text` under a `button` (or under any other element) was left out of the render while `check` said the board was valid. Each such line is now reported, with the fix: indent it at the parent's level, or put both in a `stack row`. Screens, flows and overlays in the wrong place keep their own message. Every example, docs snippet and stored eval board that was valid stays valid.
 
 ## 0.14.5

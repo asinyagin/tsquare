@@ -1,0 +1,17 @@
+# Russian labels draw with Inter's Cyrillic glyphs (regular and semibold), wrap, and keep their measured boxes.
+# Look for: whole Cyrillic words (no empty boxes), ё and №, Latin mixed with Cyrillic.
+# measured
+board "Вход и профиль"
+  screen phone "Вход" padding=28 gap=16
+    heading "С возвращением" level=1
+    text "Войдите, чтобы синхронизировать заметки на всех устройствах." muted
+    input email "Email" placeholder="Почта"
+    input password "Пароль"
+    button primary lg "Войти" fullWidth
+    text sm "Ёлка, № 5 — 12:30" align=center muted
+  screen phone "Профиль"
+    navbar title="Настройки"
+    card title="Уведомления"
+      text "Письма приходят каждый день."
+      toggle "Push-уведомления" on
+  note "Проверить перенос длинной русской строки на узком экране" width=200

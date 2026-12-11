@@ -15,6 +15,26 @@ test("every example renders to SVG and PNG", async () => {
   assert.deepEqual([...(png as Uint8Array).subarray(1, 4)], [0x50, 0x4e, 0x47]); // "PNG"
 });
 
+test("Russian labels draw real glyphs in regular and semibold text, not missing-glyph boxes", async () => {
+  // Satori draws a character missing from every loaded font with the font's .notdef outline;
+  // a private-use code point is never in Inter, so it stands in for "missing".
+  const glyphShape = async (component: string, ch: string) => {
+    const svg = String(await renderWireframe(board(`${component} "${ch}"`)));
+    const paths = [...svg.matchAll(/<path[^>]*\bd="([^"]+)"/g)].map((m) => m[1]);
+    const nums = paths.at(-1)!.match(/-?\d+(?:\.\d+)?/g)!.map(Number);
+    const [x0, y0] = nums;
+    return nums.map((n, i) => Math.round((n - (i % 2 === 0 ? x0 : y0)) * 10) / 10).join(",");
+  };
+  for (const component of ["text", "button"]) {
+    const missing = await glyphShape(component, "\uE000");
+    for (const ch of ["П", "р", "и", "в", "е", "т", "Я", "Ё", "ё"]) {
+      assert.notEqual(await glyphShape(component, ch), missing, `${component} "${ch}"`);
+    }
+  }
+  const png = await renderWireframe(board('text "Привет, мир!"', 'button "Войти" primary'), { format: "png", scale: 1 });
+  assert.deepEqual([...(png as Uint8Array).subarray(1, 4)], [0x50, 0x4e, 0x47]); // "PNG"
+});
+
 test("invalid text throws with line-numbered problems", async () => {
   await assert.rejects(renderWireframe("board\n  screen phone\n    buton"), /line 3: unknown component "buton"/);
 });
